@@ -2,44 +2,9 @@ import React from "react";
 import SecondaryHeader from "../components/SecondaryHeader";
 import AchievementCard from "../components/AchievementCard";
 import FAQ from "../components/FAQ";
+import { ChooseUs, faqsMember } from "../constant/data";
 
 const Member = () => {
-
-  const ChooseUs = [{
-    "heading": "Expert Trainers",
-    "text": "Work with certified professionals who understand your body and goals."
-  }, {
-    "heading": "Modern Equipment",
-    "text": "Train with the latest gym technology in a clean, safe environment."
-  }, {
-    "heading": "Flexible Schedules",
-    "text": "Choose your time with our extended hours and 24/7 access options."
-  }
-  ]
-
-  const faqs = [
-    {
-      "question": "Can I cancel my membership anytime?",
-      "answer": "Yes, you can cancel your membership at any time without any cancellation fees. Simply contact our support or visit the front desk."
-    },
-    {
-      "question": "Do you offer trial memberships?",
-      "answer": "Yes! We offer a 7-day free trial so you can experience our facilities and classes before committing."
-    },
-    {
-      "question": "Is there a joining fee?",
-      "answer": "No, we do not charge any joining or registration fees. What you see in the membership plan is what you pay."
-    },
-    {
-      "question": "Can I switch plans later?",
-      "answer": "Absolutely. You can upgrade or downgrade your membership plan at any time via your member dashboard or with our support team."
-    },
-    {
-      "question": "Are classes included in all plans?",
-      "answer": "Group classes are included in Standard and Premium plans. Basic members can purchase class passes separately."
-    }
-  ]
-  
 
   return (
     <div className="text-gray-800 roboto">
@@ -131,8 +96,8 @@ const Member = () => {
           </div>
         </div>
       </section>
-          {/* faqs */}
-          <FAQ heading={"Frequently Asked Questions"} subheading={"Everything you need to know about our gym memberships, plans, and policies."} faqs={faqs} />
+      {/* faqs */}
+      <FAQ heading={"Frequently Asked Questions"} subheading={"Everything you need to know about our gym memberships, plans, and policies."} faqs={faqsMember} />
     </div>
   );
 };

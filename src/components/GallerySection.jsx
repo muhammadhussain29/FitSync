@@ -1,36 +1,6 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-
-const images = [
-  { id: 1, src: 'images/gallery1.webp' },
-  { id: 2, src: 'images/gallery2.webp' },
-  { id: 3, src: 'images/gallery3.webp' },
-  { id: 4, src: 'images/gallery4.webp' },
-  { id: 5, src: 'images/gallery5.webp' },
-  { id: 6, src: 'images/gallery6.webp' },
-  { id: 7, src: 'images/gallery7.webp' },
-  { id: 8, src: 'images/gallery8.webp' },
-  { id: 9, src: 'images/gallery9.webp' },
-  { id: 10, src: 'images/gallery10.webp' },
-  { id: 11, src: 'images/gallery11.webp' },
-  { id: 12, src: 'images/gallery12.webp' },
-  { id: 13, src: 'images/gallery13.webp' },
-  { id: 14, src: 'images/gallery14.webp' },
-  { id: 15, src: 'images/gallery15.webp' },
-  { id: 16, src: 'images/gallery16.webp' },
-  { id: 17, src: 'images/gallery17.webp' },
-  { id: 18, src: 'images/gallery18.webp' },
-  { id: 19, src: 'images/gallery19.webp' },
-  { id: 20, src: 'images/gallery20.webp' },
-  { id: 21, src: 'images/gallery21.webp' },
-  { id: 22, src: 'images/gallery22.webp' },
-  { id: 23, src: 'images/gallery23.webp' },
-  { id: 24, src: 'images/gallery24.webp' },
-  { id: 25, src: 'images/gallery25.webp' },
-  { id: 26, src: 'images/gallery26.webp' },
-  { id: 27, src: 'images/gallery27.webp' },
-  { id: 28, src: 'images/gallery28.webp' },
-];
+import { images } from '../constant/data';
 
 const GallerySection = ({ heading, subheading, btn }) => {
   const [imageClasses, setImageClasses] = useState({});
@@ -38,7 +8,6 @@ const GallerySection = ({ heading, subheading, btn }) => {
 
   const imageRefs = useRef([]);
 
-  // Function to load more images
   const showMore = () => {
     setImgDisplay((prev) => Math.min(prev + 8, images.length));
   };
@@ -61,57 +30,80 @@ const GallerySection = ({ heading, subheading, btn }) => {
       setImageClasses(updatedClasses);
     };
 
-    // Ensure update happens when images are loaded
     const handleImageLoad = () => updateImageClasses();
     imageRefs.current.forEach((img) => {
-      if (img) {
-        img.onload = handleImageLoad;
-      }
+      if (img) img.onload = handleImageLoad;
     });
 
     return () => {
       imageRefs.current.forEach((img) => {
-        if (img) {
-          img.onload = null;
-        }
+        if (img) img.onload = null;
       });
     };
   }, [imgDisplay]);
 
   return (
-    <section className="roboto text-center py-12 md:px-16 px-8">
-      <h3 className="md:text-4xl text-3xl capitalize font-bold text-red-600">{heading}</h3>
-      <p className="md:text-lg text-base text-gray-600">{subheading}</p>
+    <section className="relative py-20 px-6 sm:px-8 lg:px-12 bg-gray-50 overflow-hidden">
+      {/* Background gradients */}
+      <div className='absolute top-20 left-1/4 w-72 h-72 bg-red-500/5 rounded-full blur-3xl'></div>
+      <div className='absolute bottom-20 right-1/4 w-72 h-72 bg-red-500/5 rounded-full blur-3xl'></div>
 
-      {/* Gallery Grid */}
-      <div className="gallery grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 md:gap-4 gap-2 auto-rows-[200px] my-10">
-        {images.slice(0, imgDisplay).map((image, index) => (
-          <div key={image.id} className={`overflow-hidden rounded-lg ${imageClasses[image.id] || ''}`}>
-            <img
-              ref={(el) => (imageRefs.current[index] = el)}
-              src={image.src}
-              alt="Gallery"
-              className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
-            />
+      <div className="relative z-10 max-w-7xl mx-auto">
+        {/* Heading */}
+        <div className="text-center mb-12">
+          <div className='inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-50 border border-red-100 mb-4'>
+            <div className='w-2 h-2 bg-red-500 rounded-full animate-pulse'></div>
+            <span className='text-sm font-medium text-red-600'>Gallery</span>
           </div>
-        ))}
+          <h3 className="text-4xl sm:text-5xl font-bold text-slate-900 mb-4">
+            {heading}
+          </h3>
+          <p className="text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto">
+            {subheading}
+          </p>
+        </div>
+
+        {/* Gallery grid */}
+        <div className="gallery grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 auto-rows-[200px]">
+          {images.slice(0, imgDisplay).map((image, index) => (
+            <div
+              key={image.id}
+              className={`group relative overflow-hidden rounded-2xl shadow-md hover:shadow-2xl transition-all duration-500 ${imageClasses[image.id] || ''}`}
+            >
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-slate-900/0 to-slate-900/0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10"></div>
+              <div className="absolute inset-0 border-2 border-red-500/0 group-hover:border-red-500/50 rounded-2xl transition-all duration-300 z-10"></div>
+              <img
+                ref={(el) => (imageRefs.current[index] = el)}
+                src={image.src}
+                alt="Gallery"
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+              />
+            </div>
+          ))}
+        </div>
+
+        {/* Buttons */}
+        <div className="flex justify-center gap-4 mt-12">
+          {imgDisplay < images.length && btn === 'View More' && (
+            <button
+              onClick={showMore}
+              className="group relative px-8 py-3 bg-gradient-to-r from-red-600 to-red-700 text-white font-semibold rounded-xl shadow-lg shadow-red-500/30 hover:shadow-xl hover:shadow-red-500/40 transition-all duration-300 hover:scale-105"
+            >
+              <span className="relative z-10">View More</span>
+              <div className="absolute inset-0 bg-gradient-to-r from-red-700 to-red-800 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            </button>
+          )}
+
+          {btn === 'Visit Gallery' && (
+            <Link to="/gallery">
+              <button className="group relative px-8 py-3 bg-slate-800 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 overflow-hidden">
+                <span className="relative z-10">Visit Gallery</span>
+                <div className="absolute inset-0 bg-gradient-to-r from-red-600 to-red-700 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              </button>
+            </Link>
+          )}
+        </div>
       </div>
-
-      {/* Buttons */}
-      {imgDisplay < images.length && btn === 'View More' && (
-        <button
-          onClick={showMore}
-          className="button px-6 py-2 mx-auto bg-red-600 text-white rounded-md hover:bg-red-700 transition"
-        >
-          View More
-        </button>
-      )}
-
-      {btn === 'Visit Gallery' && (
-        <button className="button mx-auto mt-2 bg-gray-800 text-white px-6 py-2 rounded-md hover:bg-gray-900 transition">
-          <Link to="/gallery">Visit Gallery</Link>
-        </button>
-      )}
     </section>
   );
 };

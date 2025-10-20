@@ -3,35 +3,7 @@ import SecondaryHeader from '../components/SecondaryHeader';
 import GallerySection from '../components/GallerySection';
 import ReviewSlider from '../components/ReviewSlider';
 import Achievement from "../components/Achievement";
-
-const testimonals = [
-  {
-    "name": "Emily Carter",
-    "review": "FitSync has been a game changer for me! The personalized workout plans and nutrition guidance have helped me stay consistent and achieve my fitness goals.",
-    "rating": 5
-  },
-  {
-    "name": "Michael Johnson",
-    "review": "I love how easy it is to track my progress with FitSync. The app keeps me motivated and helps me push my limits every day!",
-    "rating": 5
-  },
-  {
-    "name": "Sarah Williams",
-    "review": "The FitSync community is amazing! Seeing others' progress and getting support from trainers has made my fitness journey so much more enjoyable.",
-    "rating": 4.5
-  },
-  {
-    "name": "David Brown",
-    "review": "As someone who struggled with consistency, FitSync has been a lifesaver. The reminders and structured programs keep me on track.",
-    "rating": 5
-  },
-  {
-    "name": "Sophia Martinez",
-    "review": "The variety of workouts and exercises available on FitSync is incredible! It keeps my workouts fresh and exciting every day.",
-    "rating": 4.8
-  }
-]
-
+import { testimonals } from "../constant/data";
 
 const Gallery = () => {
   return (
