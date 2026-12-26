@@ -1,5 +1,3 @@
-import React from 'react'
-
 const Newsletter = () => {
     return (
         <section className='roboto py-12 md:px-16 px-8 text-center'>

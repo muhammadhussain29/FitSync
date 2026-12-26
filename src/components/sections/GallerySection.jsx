@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { images } from '../constant/data';
+import { images } from '../../data/content';
 
 const GallerySection = ({ heading, subheading, btn }) => {
   const [imageClasses, setImageClasses] = useState({});
@@ -30,13 +30,14 @@ const GallerySection = ({ heading, subheading, btn }) => {
       setImageClasses(updatedClasses);
     };
 
+    const loaded = imageRefs.current;
     const handleImageLoad = () => updateImageClasses();
     imageRefs.current.forEach((img) => {
       if (img) img.onload = handleImageLoad;
     });
 
     return () => {
-      imageRefs.current.forEach((img) => {
+      loaded.forEach((img) => {
         if (img) img.onload = null;
       });
     };

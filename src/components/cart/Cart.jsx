@@ -1,24 +1,8 @@
-import React from 'react';
 import { X, ShoppingCart } from 'lucide-react';
 import CartItem from './CartItem';
 
-const Cart = ({ showCart, setShowCart }) => {
-  const cartItems = [
-    {
-      image: '/products/product4.png',
-      name: 'Smart Water Bottle',
-      price: 39.99,
-      quantity: 1,
-    },
-    {
-      image: '/products/product1.png',
-      name: 'Whey Protein',
-      price: 54.99,
-      quantity: 1,
-    },
-  ];
-
-  const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+const Cart = ({ cart, showCart, setShowCart }) => {
+  const { items: cartItems, subtotal, changeQuantity, remove } = cart;
   const delivery = 5.99;
   const grandTotal = subtotal + delivery;
 
@@ -71,8 +55,8 @@ const Cart = ({ showCart, setShowCart }) => {
             </div>
           ) : (
             <div className="space-y-4">
-              {cartItems.map((item, index) => (
-                <CartItem key={index} item={item} />
+              {cartItems.map((item) => (
+                <CartItem key={item.image} item={item} changeQuantity={changeQuantity} remove={remove} />
               ))}
             </div>
           )}
@@ -85,16 +69,16 @@ const Cart = ({ showCart, setShowCart }) => {
             <div className="space-y-2 mb-5">
               <div className="flex justify-between items-center text-sm">
                 <span className="text-gray-600">Subtotal</span>
-                <span className="font-medium text-gray-900">${subtotal.toFixed(2)}</span>
+                <span className="font-medium text-gray-900">€{subtotal.toFixed(2)}</span>
               </div>
               <div className="flex justify-between items-center text-sm">
                 <span className="text-gray-600">Delivery</span>
-                <span className="font-medium text-gray-900">${delivery.toFixed(2)}</span>
+                <span className="font-medium text-gray-900">€{delivery.toFixed(2)}</span>
               </div>
               <div className="h-px bg-gray-200 my-3" />
               <div className="flex justify-between items-center">
                 <span className="text-base font-semibold text-gray-900">Total</span>
-                <span className="text-xl font-bold text-red-600">${grandTotal.toFixed(2)}</span>
+                <span className="text-xl font-bold text-red-600">€{grandTotal.toFixed(2)}</span>
               </div>
             </div>
 

@@ -137,7 +137,7 @@ const Footer = () => {
               Reach Out to Us
             </h3>
             <p className="text-slate-300 mb-6 leading-relaxed">
-              Have questions or need assistance? Drop us a message, and we'll get back to you soon!
+              Have questions or need assistance? Drop us a message, and we&apos;ll get back to you soon!
             </p>
             <form className="space-y-4">
               <div className="relative">

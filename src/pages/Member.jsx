@@ -1,8 +1,7 @@
-import React from "react";
-import SecondaryHeader from "../components/SecondaryHeader";
-import AchievementCard from "../components/AchievementCard";
-import FAQ from "../components/FAQ";
-import { ChooseUs, faqsMember } from "../constant/data";
+import SecondaryHeader from "../components/layout/SecondaryHeader";
+import AchievementCard from "../components/sections/AchievementCard";
+import FAQ from "../components/sections/FAQ";
+import { ChooseUs, faqsMember } from "../data/content";
 
 const Member = () => {
 

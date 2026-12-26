@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import { forwardRef } from 'react';
 import { FaQuoteRight } from 'react-icons/fa';
 
 const ReviewCard = forwardRef(({ data }, ref) => {
@@ -23,5 +23,7 @@ const ReviewCard = forwardRef(({ data }, ref) => {
     </div>
   );
 });
+
+ReviewCard.displayName = "ReviewCard";
 
 export default ReviewCard;

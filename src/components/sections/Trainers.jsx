@@ -1,5 +1,4 @@
-import React from 'react';
-import {trainers} from '../constant/data'
+import {trainers} from '../../data/content'
 
 const Trainers = () => {
     return (

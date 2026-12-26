@@ -1,8 +1,7 @@
-import React from 'react'
-import SecondaryHeader from '../components/SecondaryHeader';
-import Newsletter from '../components/Newsletter';
-import BlogsSection from '../components/BlogsSection';
-import { blogs } from '../constant/data';
+import SecondaryHeader from '../components/layout/SecondaryHeader';
+import Newsletter from '../components/sections/Newsletter';
+import BlogsSection from '../components/sections/BlogsSection';
+import { blogs } from '../data/content';
 
 const Blog = () => {
   return (

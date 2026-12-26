@@ -1,107 +1,70 @@
-# FitSync – Modern Gym Website
+# FitSync
 
-**FitSync** is a sleek and responsive gym website built using **React**, **Vite**, and **Tailwind CSS**. It features five fully functional pages with smooth navigation, reusable components, responsive design, and a clean modern UI. The project is ideal for showcasing gym services, promoting fitness plans, displaying media, and collecting leads.
+A gym website with five pages: home, products, blog, gallery and membership.
 
-## 🧑‍💻 Live Preview
+**[Live demo](https://muhammadhussain29.github.io/FitSync/)**
 
-> [Check Live Demo](https://muhammadhussain29.github.io/FitSync/) 
+![FitSync home page](preview/home.jpg)
 
----
+## Features
 
-## 🚀 Tech Stack
+- Client-side routing with React Router, including direct links to every page on GitHub Pages
+- Product pages split into featured items, supplements and accessories
+- Cart with quantities, totals and removal
+- Photo gallery that sizes tiles by the shape of each photo and loads more on request
+- Trainers, reviews, FAQ and membership plans
+- Works on phones and desktops
 
-- [React](https://react.dev/)
-- [Vite](https://vitejs.dev/)
-- [Tailwind CSS](https://tailwindcss.com/)
-- [React Router DOM](https://reactrouter.com/en/main)
-- [React Icons](https://react-icons.github.io/react-icons)
+This is a front-end demo. The cart lasts until the page is reloaded, the forms don't send anything, and the products, people and prices are sample content.
 
-## 🧩 Features
+## Built with
 
-- 🔄 React Router DOM for SPA-style navigation
-- 🎨 Tailwind CSS for modern and responsive styling
-- 🔗 React Icons for intuitive iconography
-- 🚀 Fast development with Vite
-- 📱 Fully responsive on all screen sizes
-- 🧱 Reusable and modular component structure
-- 🌐 SEO-friendly and performance-optimized
+React 18, React Router 7, Vite, Tailwind CSS 4, Lucide and React Icons.
 
-## 📄 Pages
+## Run it locally
 
-1. **Home** – Hero section, introduction to the gym, CTAs  
-2. **Blog** – Fitness blogs, workout tips, gym updates  
-3. **Product** – Membership plans, gym products, pricing  
-4. **Gallery** – Image and video showcase of gym space  
-5. **Join-us** – Contact form, location info, embedded map
+You need Node.js 20 or newer.
 
-## 📁 Folder Structure
-
-```
-FitSync/
-├── public/
-│   └── index.html
-├── src/
-│   ├── assets/
-│   ├── components/
-│   ├── pages/
-│   │   ├── Home.jsx
-│   │   ├── Blog.jsx
-│   │   ├── Product.jsx
-│   │   ├── Gallery.jsx
-│   │   └── JoinUs.jsx
-│   ├── App.jsx
-│   ├── main.jsx
-│   └── index.css
-├── tailwind.config.js
-├── postcss.config.js
-├── package.json
-└── vite.config.js
+```bash
+git clone https://github.com/muhammadhussain29/FitSync.git
+cd FitSync
+npm install
+npm run dev
 ```
 
-## 🛠️ Installation & Setup
+Vite prints the address, usually `http://localhost:5173/FitSync/`.
 
-1. **Clone the repo:**
-   ```bash
-   git clone https://github.com/muhammadhussain29/FitSync.git
-   ```
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the development server |
+| `npm run build` | Builds the site into `dist` |
+| `npm run preview` | Serves the build |
+| `npm run lint` | Runs ESLint |
+| `npm run deploy` | Builds and publishes to GitHub Pages |
 
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
+## Project structure
 
-3. **Start development server:**
-   ```bash
-   npm run dev
-   ```
+```
+src/
+├── assets/                   Background images
+├── components/
+│   ├── layout/               Navbar, page headers and footer
+│   ├── sections/             The sections used by the pages
+│   └── cart/                 Cart panel and floating buttons
+├── context/ProductData.jsx   The product list
+├── data/content.js           Other text and images
+├── hooks/useCart.js          Cart items and totals
+└── pages/                    One file per page
+```
 
-4. **Build for production:**
-   ```bash
-   npm run build
-   ```
+## More screenshots
 
-## 🖼️ Screenshots
+| Products | Blog |
+| --- | --- |
+| ![Products page](preview/product.jpg) | ![Blog page](preview/blog.jpg) |
+| **Gallery** | **Membership** |
+| ![Gallery page](preview/gallery.jpg) | ![Membership page](preview/join.jpg) |
 
-### Home Page
-![FashionVista Home Page Screenshot](preview/home.jpg)
+## Author
 
-### Blog Page
-![FashionVista Blog Page Screenshot](preview/blog.jpg)
-
-### Gallery Page
-![FashionVista Gallery Page Screenshot](preview/gallery.jpg)
-
-### Product Page
-![FashionVista Product Page Screenshot](preview/product.jpg)
-
-### Join-us Page
-![FashionVista Join-us Page Screenshot](preview/join.jpg)
-
-## ✍️ Author
-
-- **Muhammad Hussain Mughal**  
-  [LinkedIn](https://www.linkedin.com/in/muhammad-hussain-mughal-213069248/)
-
-## 📄 License
-
-This project is licensed under the MIT License.
+[Muhammad Hussain](https://www.linkedin.com/in/muhammad-hussain-mughal-213069248/)

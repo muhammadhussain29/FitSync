@@ -1,5 +1,3 @@
-import React from 'react'
-
 const FacilitiesCard = ({ elem }) => {
   return (
     <div className='roboto h-auto border rounded-2xl bg-white text-red-600 text-center lg:w-[20vw] w-[250px] px-2 py-4 shadow-2xl'>

@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import { forwardRef } from 'react';
 import { Info, Dumbbell, Users, Target, Award, TrendingUp } from 'lucide-react';
 
 const About = forwardRef((props, ref) => {
@@ -74,7 +74,7 @@ const About = forwardRef((props, ref) => {
 
               <div className="mt-6 pt-6 border-t border-white/20">
                 <p className="text-red-50">
-                  Whether you're looking to build strength, improve endurance, or stay active, we've got everything covered to ensure you meet your fitness aspirations.
+                  Whether you&apos;re looking to build strength, improve endurance, or stay active, we&apos;ve got everything covered to ensure you meet your fitness aspirations.
                 </p>
               </div>
             </div>
@@ -119,5 +119,7 @@ const About = forwardRef((props, ref) => {
     </section>
   );
 });
+
+About.displayName = "About";
 
 export default About;

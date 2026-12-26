@@ -1,4 +1,3 @@
-import React from 'react';
 import ProductCard from './ProductCard';
 import { Link } from 'react-router-dom';
 
@@ -13,7 +12,7 @@ const ProductSection = (props) => {
       {/* Product Cards Grid */}
       <div className="flex justify-center items-center gap-10 flex-wrap my-10">
         {props.products.map((elem, index) => {
-          return <ProductCard elem={elem} key={index} />
+          return <ProductCard elem={elem} key={index} onBuy={() => props.addToCart(elem)} />
         })}
       </div>
 

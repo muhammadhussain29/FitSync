@@ -1,9 +1,8 @@
-import React from "react";
-import SecondaryHeader from '../components/SecondaryHeader';
-import GallerySection from '../components/GallerySection';
-import ReviewSlider from '../components/ReviewSlider';
-import Achievement from "../components/Achievement";
-import { testimonals } from "../constant/data";
+import SecondaryHeader from '../components/layout/SecondaryHeader';
+import GallerySection from '../components/sections/GallerySection';
+import ReviewSlider from '../components/sections/ReviewSlider';
+import Achievement from "../components/sections/Achievement";
+import { testimonals } from "../data/content";
 
 const Gallery = () => {
   return (

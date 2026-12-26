@@ -1,8 +1,6 @@
-import React from 'react'
-import bgImg from '../assets/Facilities.webp'
+import bgImg from '../../assets/facilities.webp'
 import FacilitiesCard from './FacilitiesCard';
-import { FaDumbbell, FaUserTie, FaUsers, FaHeartbeat } from "react-icons/fa";
-import { facilitiesData } from '../constant/data'; 
+import { facilitiesData } from '../../data/content'; 
 
 const Facilities = () => {
 

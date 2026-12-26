@@ -1,41 +1,48 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { Route, Routes } from 'react-router-dom'
-import Navbar from './components/Navbar'
-import Footer from './components/Footer'
+import Navbar from './components/layout/Navbar'
+import Footer from './components/layout/Footer'
 import Home from './pages/Home'
 import Blog from './pages/Blog'
 import Gallery from './pages/Gallery'
 import Product from './pages/Product'
 import Member from './pages/Member'
-import Cart_Top_Buttton from './components/Cart_Top_Buttton'
-import Cart from './components/Cart'
-import ProductData from './context/productData'
+import CartTopButtons from './components/cart/CartTopButtons'
+import Cart from './components/cart/Cart'
+import ProductData from './context/ProductData'
+import { useCart } from './hooks/useCart'
 
 
 const App = () => {
 
   const [showCart, setShowCart] = useState(false)
+  const cart = useCart()
+
+  const addToCart = (product) => {
+    cart.add(product)
+    setShowCart(true)
+  }
 
   return (
     <div className='h-full'>
       <Navbar />
-      <Cart showCart={showCart} setShowCart={setShowCart} />
+      <Cart cart={cart} showCart={showCart} setShowCart={setShowCart} />
       <Routes>
-        <Route exact path="/" element={
+        <Route path="/" element={
           <ProductData>
-            <Home />
+            <Home addToCart={addToCart} />
           </ProductData>
         } />
         <Route path="/product" element={
           <ProductData>
-            <Product />
+            <Product addToCart={addToCart} />
           </ProductData>
         }  />
         <Route path="/blog" element={<Blog />} />
         <Route path="/gallery" element={<Gallery />} />
         <Route path="/member" element={<Member />} />
       </Routes>
-      <Cart_Top_Buttton setShowCart={setShowCart} />
+      <CartTopButtons count={cart.count} setShowCart={setShowCart} />
       <Footer />
     </div>
   )

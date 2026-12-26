@@ -1,6 +1,5 @@
-import React from 'react'
 import AchievementCard from './AchievementCard'
-import { achievementData } from '../constant/data' 
+import { achievementData } from '../../data/content' 
 
 const Achievement = () => {
     return (

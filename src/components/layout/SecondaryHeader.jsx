@@ -1,5 +1,3 @@
-import React from 'react';
-
 const SecondaryHeader = ({ heading, subheading, button, text, bgImg }) => {
   const defaultBg = 'https://images.pexels.com/photos/1552242/pexels-photo-1552242.jpeg';
 

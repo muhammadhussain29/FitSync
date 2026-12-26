@@ -1,4 +1,3 @@
-import React from 'react';
 import { ChevronRight, Dumbbell, Trophy } from 'lucide-react';
 
 const Hero = ({ onLearnMore }) => {
